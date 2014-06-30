@@ -1,0 +1,72 @@
+* [Tutorial](#tutorial)
+    * [How to add annotations?](#how-to-add-annotations)
+    * [How to fetch existing annotations?](#how-to-fetch-existing-annotations)
+    * [Find similar publications](#find-similar-publications)
+    * [In case of issues](#in-case-of-issues)
+* [Installation Guide](#installation-guide)
+* [Changelog](#changelog)
+
+## Tutorial
+Please follow the [installation guide](#installation-guide) in order to get started. Then open a PDF file from the "Open File" on the toolbar of the Semann tool.
+
+Now you can start annotating...
+###How to add annotations?
+Select text in the PDF file, it will appear in the "Subject" field. 
+
+Fill in the "Property" and "Object" fields. Properties denote the connection type between the selected text and its subject, eg "is about", "related to" etc. Objects are classifications of the selected text in relation to its properties, eg "computer science", "company" etc. You can type your own values or use existing ones in the database. It is best to reuse existing values if they suit the purpose - this gets better results with the similar publications functionality. NB! Since you are running on a local copy of your database you need to add some annotations first for the suggestions to become available. When all three fields are filled, click on "Add annotation" button. The triples get now uploaded to the database.
+
+![add](https://cloud.githubusercontent.com/assets/5968369/2618934/35e4d28a-bc28-11e3-999d-4424d2dfafa3.gif)
+
+###How to fetch existing annotations?
+You can fetch existing annotations for the open file by pressing on the "Fetch annotations" button. This fetches all existing annotations for the given file added by you or anyone else and displays them as highlights in the PDF file.
+
+![fetch](https://cloud.githubusercontent.com/assets/5968369/2618930/2ca19532-bc28-11e3-9ae8-0a7ee14560f3.gif)
+
+###Find similar publications
+The current functionality of this is still in early stages. Pressing "Find Similar" button returns results if there exist annotations for other files in the database that are associated to matching objects in the open file. To check which objects there are for the current file, press the "Fetch annotations" link and see the values in the last column. Returned results are ordered in descending order of importance. That means that files with a higher count of matching objects are displayed at the top of the list.
+
+![similar](https://cloud.githubusercontent.com/assets/5968369/2618920/22ebd35e-bc28-11e3-86e4-1f07e281fea2.gif)
+
+###In case of issues
+This is an early prototype and you might still run into issues. We ask you to please register them as [new issues](https://github.com/AKSW/semann/issues?labels=&milestone=&page=1&state=open) so they can get solved. Include a detailed description of the behaviour and if possible add the logs from the console window (F12).
+
+## Installation Guide
+[Download the tool](https://github.com/AKSW/semann/releases/latest) to your local machine. Continue with the installation of the database...
+
+**Windows**
+
+1. Install [Openlink Virtuoso](http://www.openlinksw.com/dataspace/doc/dav/wiki/Main/VOSDownload) database.
+2. Follow the [basic installation](http://www.openlinksw.com/dataspace/doc/dav/wiki/Main/VOSUsageWindows#Basic Installation) guide of Virtuoso.
+3. Set the PATH [system environment variable](http://www.openlinksw.com/dataspace/doc/dav/wiki/Main/VOSUsageWindows#Prerequisites) on your system.
+4. Create a [Virtuoso Windows Service](http://www.openlinksw.com/dataspace/doc/dav/wiki/Main/VOSUsageWindows#Optional -- Create and Manage Virtuoso Windows Services).
+5. Open [http://localhost:8890/conductor](http://localhost:8890/conductor) administration tool in your browser. login/psswd: dba/dba
+6. Add write access from the administration tool for the SPARQL editor when you are logged in: System Admin > User Accounts > SPARQL edit > add role: SPARQL_UPDATE. This allows the Semann tool to insert data to the database.
+7. Add your account (with what you log in: eg "dba") to the role : SPARQL_UPDATE under the tab "roles" in the administration tool.
+8. Go to [http://localhost:8890/sparql](http://localhost:8890/sparql) > GRANT EXECUTE ON DB.DBA.L_O_LOOK TO "SPARQL" > press "Run Query" button. This step is necessary to avoid the error "No permission to execute dpipe DB.DBA.L_O_LOOK" ([bug](https://www.mail-archive.com/virtuoso-users@lists.sourceforge.net/msg06123.html) for WIN edition)
+
+**Linux**
+
+The following incomplete guide, which is roughly based on the [Linux From Scratch guide](http://www.linuxfromscratch.org/blfs/view/svn/server/virtuoso.html), explains how to build Virtuoso yourself from the sources and install it locally, without root privileges, for testing.
+
+1. Make sure you have installed the dependencies listed in the [guide](http://www.linuxfromscratch.org/blfs/view/svn/server/virtuoso.html), and you have the usual Linux development environment, including gcc and the GNU autotools.
+2. Download [virtuoso-opensource-VERSION.tar.gz](http://www.openlinksw.com/dataspace/doc/dav/wiki/Main/VOSDownload).
+3. Unpack it, `cd` into that directory.
+4. Run `sed -i "s|virt_iodbc_dir/include|&/iodbc|" configure`
+5. Run `./configure --prefix=$PWD --exec-prefix=$PWD --with-iodbc=/usr --with-readline --program-transform-name="s/isql/isql-v/" --disable-static`.  This is very quick and dirty; it installs Virtuoso into the same directory as the sources.  You can fine-tune all installation directories; see `./configure --help`.
+6. Run `make install`.
+7. Run `bin/virtuoso-t +foreground +configfile var/lib/virtuoso/db/virtuoso.ini`.  This starts Virtuoso in foreground, which allows you to see any debug output, and to stop it by simply pressing Ctrl+C.
+8. Continue by opening [http://localhost:8890/conductor](http://localhost:8890/conductor) and following steps 5, 6 and 7 of the instructions given above.
+
+###Still having problems?
+**Windows**
+
+Try to isolate the problem:
+* Open your SPARQL editor: [http://localhost:8890/sparql](http://localhost:8890/sparql). Does it open up?
+    * If the link does not open then it might be because your Windows Service is down. Start it manually: go to Start > "Services" > look for "Openlink Virtuoso Server [instance name]". If the service is not in "Started" status, then right-click start. if the service starts and then immediately stops (with an error message), then delete %VIRTUOSO_HOME%\database\virtuoso.lck file and create a new windows service instance as per installation instructions. It should now start successfully.
+    * If the link opens without problems, run the default query. Does it return results?
+* If the above point seemed fine then there might be an issue in the communication between the tool and the SPARQL editor. You might need to check some variables in the Semann tool.
+    * Make sure SERVER_ADDRESS variable in sparql.js is set to your local SPARQL query editor address, the default should be [http://localhost:8890/sparql](http://localhost:8890/sparql). If needed you can change the default graph name "scientificAnnotation" in scientificAnnotation.js.
+* To check if you managed to successfully load any information into the database, you can run the following query in SPARQL editor [http://localhost:8890/sparql](http://localhost:8890/sparql): SELECT * FROM <scientificAnnotation> WHERE { ?s ?p ?o }
+
+## Changelog
+[v1.0](https://github.com/AKSW/semann/releases/tag/v1.0) - 04.2014, current milestone
