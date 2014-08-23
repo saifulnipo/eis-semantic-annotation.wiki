@@ -33,10 +33,6 @@ This is an early prototype and you might still run into issues. We ask you to pl
 ## Installation Guide
 [Download the tool](https://github.com/saifulnipo/eis-semantic-annotation/releases) to your local machine. Continue with the installation of the database...
 
-**Default step for all operating system**
-
-Enabling [Cross-Origin Resource Sharing (CORS)](http://virtuoso.openlinksw.com/dataspace/doc/dav/wiki/Main/VirtTipsAndTricksCORsEnableSPARQLURLs) for Virtuoso SPARQL Endpoint
-
 **Windows**
 
 1. Install [Openlink Virtuoso](http://www.openlinksw.com/dataspace/doc/dav/wiki/Main/VOSDownload) database.
@@ -60,6 +56,10 @@ The following incomplete guide, which is roughly based on the [Linux From Scratc
 6. Run `make install`.
 7. Run `bin/virtuoso-t +foreground +configfile var/lib/virtuoso/db/virtuoso.ini`.  This starts Virtuoso in foreground, which allows you to see any debug output, and to stop it by simply pressing Ctrl+C.
 8. Continue by opening [http://localhost:8890/conductor](http://localhost:8890/conductor) and following steps 5, 6 and 7 of the instructions given above.
+
+**Default step for all operating system**
+
+After successfully install the Virtuoso, we need to enabling [Cross-Origin Resource Sharing (CORS)](http://virtuoso.openlinksw.com/dataspace/doc/dav/wiki/Main/VirtTipsAndTricksCORsEnableSPARQLURLs) for Virtuoso SPARQL Endpoint, to POST communicate via ajax request.
 
 ###Still having problems?
 **Windows**
