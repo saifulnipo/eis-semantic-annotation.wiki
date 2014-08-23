@@ -33,6 +33,9 @@ This is an early prototype and you might still run into issues. We ask you to pl
 ## Installation Guide
 [Download the tool](https://github.com/saifulnipo/eis-semantic-annotation/releases) to your local machine. Continue with the installation of the database...
 
+**Default step for all operating system**
+Enabling [Cross-Origin Resource Sharing (CORS)](http://virtuoso.openlinksw.com/dataspace/doc/dav/wiki/Main/VirtTipsAndTricksCORsEnableSPARQLURLs) for Virtuoso SPARQL Endpoint
+
 **Windows**
 
 1. Install [Openlink Virtuoso](http://www.openlinksw.com/dataspace/doc/dav/wiki/Main/VOSDownload) database.
