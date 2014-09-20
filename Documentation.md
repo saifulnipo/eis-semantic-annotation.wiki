@@ -1,4 +1,5 @@
 * [Tutorial](#tutorial)
+    * [How to annotate table?](#how-to-annotate-table)
     * [How to add annotations?](#how-to-add-annotations)
     * [How to fetch existing annotations?](#how-to-fetch-existing-annotations)
     * [Find similar publications](#find-similar-publications)
@@ -10,6 +11,12 @@
 Please follow the [installation guide](#installation-guide) in order to get started. Then open a PDF file from the "Open File" on the toolbar of the tool.
 
 Now you can start annotating...
+###How to annotate table?
+Select a table text information from the PDF. Then try to select the whole table or at least first three (3) rows. Then press "Annotate table" button. If the table was partially selected then system will ask a option to select the whole table automatically. Once the selection is done the parse information from the PDF document will show in the output window. If the selection is satisfactory then press the "Confirm annotation" button. And then it will successfully upload the table information as a datacube vocabulary.
+
+
+![add](https://cloud.githubusercontent.com/assets/7385322/4346514/2d99d30e-4103-11e4-92e9-4db48f747ebb.gif)
+
 ###How to add annotations?
 Select text in the PDF file, it will appear in the "Subject" field. 
 
