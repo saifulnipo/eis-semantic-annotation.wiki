@@ -59,9 +59,9 @@ Following is some of the important note about installation
 _Open the terminal and follow the next steps_
 
 1. Be sure to update the index of available packages:
-`sudo apt-get update`
+ * `sudo apt-get update`
 2. To install the basic version 
-`sudo apt-get install  virtuoso-opensource`
+ * `sudo apt-get install  virtuoso-opensource`
 3. when the password window is pop up please provide the password for both `dba` and `dav` then confirm password to continue the installation. (common password normally used as  `dba`)
 4. After finishing the installation the the virtuoso server is automatically running. The admin console is  is available [admin conductor](http://localhost:8890/conductor).
 5. Continue by opening [http://localhost:8890/conductor](http://localhost:8890/conductor) and following steps 5, 6 and 7 of the previous (windows installation) instructions given above.
