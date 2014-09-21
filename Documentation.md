@@ -51,18 +51,20 @@ This is an early prototype and you might still run into issues. We ask you to pl
 7. Add your account (with what you log in: eg "dba") to the role : SPARQL_UPDATE under the tab "roles" in the administration tool.
 8. Go to [http://localhost:8890/sparql](http://localhost:8890/sparql) > GRANT EXECUTE ON DB.DBA.L_O_LOOK TO "SPARQL" > press "Run Query" button. This step is necessary to avoid the error "No permission to execute dpipe DB.DBA.L_O_LOOK" ([bug](https://www.mail-archive.com/virtuoso-users@lists.sourceforge.net/msg06123.html) for WIN edition)
 
-**Linux**
+**Linux (ubuntu)**
 
-The following incomplete guide, which is roughly based on the [Linux From Scratch guide](http://www.linuxfromscratch.org/blfs/view/svn/server/virtuoso.html), explains how to build Virtuoso yourself from the sources and install it locally, without root privileges, for testing.
+The following incomplete guide, for ubunty [Ubuntu installation](http://virtuoso.openlinksw.com/dataspace/doc/dav/wiki/Main/VOSUbuntuNotes).
+Following is some of the important note about installation 
 
-1. Make sure you have installed the dependencies listed in the [guide](http://www.linuxfromscratch.org/blfs/view/svn/server/virtuoso.html), and you have the usual Linux development environment, including gcc and the GNU autotools.
-2. Download [virtuoso-opensource-VERSION.tar.gz](http://www.openlinksw.com/dataspace/doc/dav/wiki/Main/VOSDownload).
-3. Unpack it, `cd` into that directory.
-4. Run `sed -i "s|virt_iodbc_dir/include|&/iodbc|" configure`
-5. Run `./configure --prefix=$PWD --exec-prefix=$PWD --with-iodbc=/usr --with-readline --program-transform-name="s/isql/isql-v/" --disable-static`.  This is very quick and dirty; it installs Virtuoso into the same directory as the sources.  You can fine-tune all installation directories; see `./configure --help`.
-6. Run `make install`.
-7. Run `bin/virtuoso-t +foreground +configfile var/lib/virtuoso/db/virtuoso.ini`.  This starts Virtuoso in foreground, which allows you to see any debug output, and to stop it by simply pressing Ctrl+C.
-8. Continue by opening [http://localhost:8890/conductor](http://localhost:8890/conductor) and following steps 5, 6 and 7 of the instructions given above.
+_Open the terminal and follow the next steps_
+
+1. Be sure to update the index of available packages:
+`sudo apt-get update`
+2. To install the basic version 
+`sudo apt-get install  virtuoso-opensource`
+3. when the password window is pop up please provide the password for both `dba` and `dav` then confirm password to continue the installation. (common password normally used as  `dba`)
+4. After finishing the installation the the virtuoso server is automatically running. The admin console is  is available [admin conductor](http://localhost:8890/conductor).
+5. Continue by opening [http://localhost:8890/conductor](http://localhost:8890/conductor) and following steps 5, 6 and 7 of the previous (windows installation) instructions given above.
 
 ### **Default step for all operating system**
 
