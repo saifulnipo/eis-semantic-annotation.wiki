@@ -66,6 +66,30 @@ _Open the terminal and follow the next steps_
 4. After finishing the installation the the virtuoso server is automatically running. The admin console is  is available [admin conductor](http://localhost:8890/conductor).
 5. Continue by opening [http://localhost:8890/conductor](http://localhost:8890/conductor) and following steps 5, 6 and 7 of the previous (windows installation) instructions given above.
 
+**Mac** 
+
+Following is the complete installation for mac. [Macbook installation](https://code.google.com/p/junsbriefcase/wiki/NotesAboutVirtuoso)
+
+Bellow is some of main points, how to install virtuoso step by step.
+
+1. Make a directory any where in our local machine.
+2. Open terminal and go to that directory and star executing the following command one by one. The whole process will take a while, so get back and relax :-)
+ * `git clone https://github.com/openlink/virtuoso-opensource.git`
+ * `cd virtuoso-opensource`
+ * `brew install libtool`
+ * `brew install gawk`
+ * `./autogen.sh`
+ * `export CFLAGS="-O -m64 -mmacosx-version-min=10.8"`
+ * `./configure`
+ * `make`
+ * `make install`
+ * `echo "PATH=/usr/local/virtuoso-opensource/bin:$PATH #Add Virtuoso" >> ~/.bash_profile`
+3. Once done with all the steps then need to start he server. Go to the following directory 
+ * `cd /usr/local/virtuoso-opensource/var/lib/virtuoso/db`
+ *  Start  the server by running the command: `sudo virtuoso-t -f`
+4. In-order to stop the server one need to login the sparql command line 
+ * `isql 1111 dba dba` and then type `shutdown();`
+
 ### **Default step for all operating system**
 
 After successfully install the Virtuoso, we need to enabling [Cross-Origin Resource Sharing (CORS)](http://virtuoso.openlinksw.com/dataspace/doc/dav/wiki/Main/VirtTipsAndTricksCORsEnableSPARQLURLs) for Virtuoso SPARQL Endpoint, to POST communicate via ajax request.
