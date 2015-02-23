@@ -1,5 +1,5 @@
-### Semantic Table Annotation Tool for EIS related PDF documents 
-This is a tool to annotate tabular data in a EIS related PDF document.  
+### Semantic annotation of tabular data in PDF documents via crowdsourcing
+This is a tool to annotate tabular data in a PDF document.  
 This project is a idea of how semantic table annotation of PDF files could work via crowd sourcing effort. This tool primary focus on tabular annotation using **datacube** vocabulary.
 
 ![highlights](https://cloud.githubusercontent.com/assets/7385322/4346514/2d99d30e-4103-11e4-92e9-4db48f747ebb.gif)
