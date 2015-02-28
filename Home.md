@@ -10,6 +10,6 @@ This project is a idea of how semantic table annotation of PDF files could work 
 
 **Demo videos:**
 
-|Simple Table annotation|How annotations work|How similar papers work|
+|Table annotation using Auto URI search|Table annotation using Custom URI search|Selected table Export as CSV|
 |---------|---------|---------|
-|[![Demo of the tool](http://img.youtube.com/vi/i4oXo01cpVY/1.jpg)](https://www.youtube.com/watch?v=i4oXo01cpVY)|[![Demo of the tool](http://img.youtube.com/vi/TzkwgSuAEGc/1.jpg)](http://www.youtube.com/watch?v=TzkwgSuAEGc)|[![Demo of the tool](http://img.youtube.com/vi/dOdSOHXSjT8/1.jpg)](http://www.youtube.com/watch?v=dOdSOHXSjT8)|
+|[![Demo of the tool](https://i.ytimg.com/vi/i4oXo01cpVY/mqdefault.jpg)](http://youtu.be/i4oXo01cpVY)|[![Demo of the tool](https://i.ytimg.com/vi/DuHdWuUFeFo/mqdefault.jpg)](http://youtu.be/DuHdWuUFeFo)|[![Demo of the tool](https://i.ytimg.com/vi/PwyjeJ1zSRA/mqdefault.jpg)](https://www.youtube.com/watch?v=PwyjeJ1zSRA)|
