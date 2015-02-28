@@ -1,1 +1,1 @@
-![System Architecture Diagram](https://cloud.githubusercontent.com/assets/7385322/4346681/3a844d9c-410d-11e4-8c07-a54277841e7f.png)
+![System Architecture Diagram](https://cloud.githubusercontent.com/assets/5979319/6425588/714f7f76-bf30-11e4-8edf-f59cb39bee35.png)
