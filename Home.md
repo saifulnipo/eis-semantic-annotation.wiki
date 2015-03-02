@@ -12,4 +12,4 @@ This project is a idea of how semantic table annotation of PDF files could work 
 
 |Table annotation using Auto URI search|Table annotation using Custom URI search|Selected table Export as CSV|
 |---------|---------|---------|
-|[![Demo of the tool](https://i.ytimg.com/vi/i4oXo01cpVY/2.jpg)](http://youtu.be/i4oXo01cpVY)|[![Demo of the tool](https://i.ytimg.com/vi/DuHdWuUFeFo/2.jpg)](http://youtu.be/DuHdWuUFeFo)|[![Demo of the tool](https://i.ytimg.com/vi/PwyjeJ1zSRA/2.jpg)](https://www.youtube.com/watch?v=PwyjeJ1zSRA)|
+|[![Demo of the tool](https://i.ytimg.com/vi/hC62DLqSeKU/2.jpg)](http://youtu.be/hC62DLqSeKU)|[![Demo of the tool](https://i.ytimg.com/vi/DuHdWuUFeFo/2.jpg)](http://youtu.be/DuHdWuUFeFo)|[![Demo of the tool](https://i.ytimg.com/vi/PwyjeJ1zSRA/2.jpg)](https://www.youtube.com/watch?v=PwyjeJ1zSRA)|
